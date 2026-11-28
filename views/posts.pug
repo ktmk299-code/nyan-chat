@@ -9,14 +9,13 @@ html(lang="ja")
     link(rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css")
     link(rel="stylesheet", href="/style.css")
-    title NNチャット
+    title にゃんチャット 🐾
   body.container.overflow-scroll(data-bs-theme=currentTheme)
-    nav.navbar.fixed-top.bg-primary
+    nav.navbar.fixed-top.bg-warning
       div.container-fluid
-        h1.text-light.navbar-brand.mx-auto NNチャット
-          i.bi-chat-dots-fill.ms-1
+        h1.text-dark.fw-bold.navbar-brand.mx-auto 🐱 にゃんチャット 🐾
         div.dropdown
-          button.btn.btn-outline-light.dropdown-toggle(type="button" id="menu" data-bs-toggle="dropdown" aria-expanded="false")
+          button.btn.btn-outline-dark.dropdown-toggle(type="button" id="menu" data-bs-toggle="dropdown" aria-expanded="false")
             i.bi-gear-fill.ms-1
           ul.dropdown-menu.dropdown-menu-end(aria-labelledby="menu")
             li
@@ -24,11 +23,11 @@ html(lang="ja")
               a.dropdown-item(href="/changeTheme") #{changeThemeText}
               a.dropdown-item(href="/logout") ログアウト  
     each post in posts
-      - const cardClass = (user === post.postedBy ? 'card my-3  border-primary' : 'card my-3')
+      - const cardClass = (user === post.postedBy ? 'card my-3 border-warning' : 'card my-3')
       div(class=cardClass)
         div.card-body
           div.d-flex.justify-content-between
-            h5.card-title #{post.postedBy} 
+            h5.card-title 🐾 #{post.postedBy} 
               if post.postedBy === 'admin'
                 i.bi-patch-check-fill.ms-1
             - const tooltipTitle = `<small>${post.absoluteCreatedAt}</small>`
@@ -41,14 +40,22 @@ html(lang="ja")
               input(type="hidden" name="id" value=post.id)
               button(type="submit").btn.btn-outline-danger.btn-sm
                 i.bi-trash
-    div.fixed-bottom.p-4.bg-body         
-      form(method="post" action="/posts" name="message-form").container-fluid.row.g-3
-        div.col-12
-          textarea(name="content" cols="4" placeholder="Ctrl(Command)+Enterで送信できます").form-control
+    div.fixed-bottom.p-4.bg-body.border-top
+      form(method="post" action="/posts" name="message-form").container-fluid.row.g-2
+        div.col-md-4
+          select(name="mood").form-select
+            option(value="😺 ゴロゴロ") 😺 ゴロゴロ
+            option(value="😾 ツンデレ") 😾 ツンデレ
+            option(value="🥺 おねだり") 🥺 おねだり
+            option(value="💤 おひるね") 💤 おひるね
+            option(value="🐟 ごはん待ち") 🐟 ごはん待ち
+        div.col-md-8
+          textarea(name="content" rows="2" placeholder="人間の言葉で入力してにゃ（Ctrl+Enterで送信）").form-control
         input(type="hidden" name="oneTimeToken" value=oneTimeToken)
         div.col-12
-          button(type="submit").btn.btn-primary.float-end
-            i.bi-send 
+          button(type="submit").btn.btn-warning.fw-bold.float-end
+            i.bi-send.me-1
+            | にゃんと送信
 
       script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
         integrity="sha256-qlPVgvl+tZTCpcxYJFdHB/m6mDe84wRr+l81VoYPTgQ="
